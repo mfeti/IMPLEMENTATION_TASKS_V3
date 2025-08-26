@@ -1,0 +1,662 @@
+<!DOCTYPE html><html><head>
+      <title>IMPLEMENTATION_TASKS_V3</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/mfeti/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.19/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <!-- The content below will be included at the end of the <head> element. --><script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script></head><body for="html-export">
+    
+    
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="-sibling-trackwise---implementation-tasks-v3">📋 Sibling TrackWise - Implementation Tasks V3 </h1>
+<h2 id="frontend--backend-task-classification-clean-version">Frontend &amp; Backend Task Classification (Clean Version) </h2>
+<h2 id="-project-overview">🎯 Project Overview </h2>
+<p>Clean implementation task list for Sibling TrackWise educational platform with Frontend/Backend separation and Chapa payment integration.</p>
+<hr>
+<h1 id="️-backend-tasks">🖥️ BACKEND TASKS </h1>
+<h2 id="-authentication--user-management">🔐 AUTHENTICATION &amp; USER MANAGEMENT </h2>
+<h3 id="backend-task-1-enhanced-user-model--database-schema">Backend Task 1: Enhanced User Model &amp; Database Schema </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Support three user roles: Admin, Parent, Student</li>
+<li>Parent-child relationship mapping</li>
+<li>Subscription status and tier tracking</li>
+<li>Account verification and security fields</li>
+<li>User preferences and notification settings</li>
+<li>Password reset and account recovery</li>
+<li>Profile completion tracking</li>
+</ul>
+<h3 id="backend-task-2-forgot-password-system">Backend Task 2: Forgot Password System </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Secure token generation for password reset</li>
+<li>Token expiration (15 minutes maximum)</li>
+<li>Email delivery with reset link</li>
+<li>Token validation and cleanup</li>
+<li>Password strength requirements enforcement</li>
+<li>Prevention of token reuse</li>
+<li>Rate limiting for password reset requests</li>
+</ul>
+<h3 id="backend-task-3-email-service-integration">Backend Task 3: Email Service Integration </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Transactional email delivery system</li>
+<li>HTML email template management</li>
+<li>Email delivery status tracking</li>
+<li>Bounce and complaint handling</li>
+<li>Email analytics and open tracking</li>
+<li>Automated email sequences</li>
+<li>Multi-language email support</li>
+</ul>
+<h3 id="backend-task-4-role-based-access-control-rbac">Backend Task 4: Role-Based Access Control (RBAC) </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Granular permission system for different user roles</li>
+<li>Resource-based access control</li>
+<li>Subscription tier-based access restrictions</li>
+<li>Parent access to child accounts validation</li>
+<li>Admin access to all system features</li>
+<li>Dynamic permission checking</li>
+</ul>
+<h3 id="backend-task-5-user-profile-management-api">Backend Task 5: User Profile Management API </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Comprehensive profile CRUD operations</li>
+<li>Avatar upload and image processing</li>
+<li>Educational information management</li>
+<li>Emergency contact handling</li>
+<li>Address and personal details storage</li>
+<li>Learning preferences configuration</li>
+<li>Profile completion calculation</li>
+</ul>
+<hr>
+<h2 id="-content-management-system">📚 CONTENT MANAGEMENT SYSTEM </h2>
+<h3 id="backend-task-6-book-upload--file-management">Backend Task 6: Book Upload &amp; File Management </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Multi-format file support (PDF, EPUB, DOCX)</li>
+<li>File size validation and storage limits</li>
+<li>Virus scanning integration</li>
+<li>Upload progress tracking</li>
+<li>File metadata extraction</li>
+<li>Secure file storage</li>
+<li>File cleanup and archival</li>
+</ul>
+<h3 id="backend-task-7-ai-content-processing-service">Backend Task 7: AI Content Processing Service </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Automatic text extraction from uploaded files</li>
+<li>Content structure analysis and organization</li>
+<li>Chapter and topic identification</li>
+<li>Learning objective extraction</li>
+<li>Key concept identification</li>
+<li>Difficulty level assessment</li>
+<li>Processing status tracking</li>
+</ul>
+<h3 id="backend-task-8-question-generation--management">Backend Task 8: Question Generation &amp; Management </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Automated question generation from content</li>
+<li>Multiple question types (MCQ, True/False, Fill-in-blank, Essay)</li>
+<li>Answer key generation with detailed explanations</li>
+<li>Difficulty level assignment and calibration</li>
+<li>Question quality scoring</li>
+<li>Question bank management</li>
+<li>Bulk question operations</li>
+</ul>
+<h3 id="backend-task-9-content-review--approval-api">Backend Task 9: Content Review &amp; Approval API </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Content review workflow management</li>
+<li>Question editing and modification</li>
+<li>Batch approval/rejection operations</li>
+<li>Quality scoring and metrics</li>
+<li>Content publication controls</li>
+<li>Version control for content changes</li>
+<li>Reviewer assignment and tracking</li>
+</ul>
+<hr>
+<h2 id="-learning-management-system">🎓 LEARNING MANAGEMENT SYSTEM </h2>
+<h3 id="backend-task-10-progress-tracking-engine">Backend Task 10: Progress Tracking Engine </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Real-time progress calculation and updates</li>
+<li>Chapter and topic completion tracking</li>
+<li>Reading time and pace monitoring</li>
+<li>Quiz performance analytics</li>
+<li>Achievement and milestone calculation</li>
+<li>Learning streak tracking</li>
+<li>Progress synchronization across devices</li>
+</ul>
+<h3 id="backend-task-11-quiz--assessment-engine">Backend Task 11: Quiz &amp; Assessment Engine </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Dynamic quiz generation from question bank</li>
+<li>Quiz session management and state tracking</li>
+<li>Answer validation and scoring</li>
+<li>Time tracking for questions and overall quiz</li>
+<li>Performance analytics and insights</li>
+<li>Adaptive questioning based on performance</li>
+<li>Quiz result calculation and storage</li>
+</ul>
+<h3 id="backend-task-12-study-session-management">Backend Task 12: Study Session Management </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Study session tracking and analytics</li>
+<li>Timer functionality with break management</li>
+<li>Focus session monitoring</li>
+<li>Productivity metrics calculation</li>
+<li>Session goal setting and tracking</li>
+<li>Distraction monitoring and reporting</li>
+<li>Study habit analysis</li>
+</ul>
+<hr>
+<h2 id="-subscription--payment-system-chapa-integration">💳 SUBSCRIPTION &amp; PAYMENT SYSTEM (CHAPA INTEGRATION) </h2>
+<h3 id="backend-task-13-subscription-management-api">Backend Task 13: Subscription Management API </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Subscription plan configuration and management</li>
+<li>Trial period handling and conversion</li>
+<li>Automatic renewal processing</li>
+<li>Upgrade/downgrade with proration</li>
+<li>Cancellation and refund processing</li>
+<li>Grace period management for failed payments</li>
+<li>Subscription analytics and reporting</li>
+</ul>
+<h3 id="backend-task-14-chapa-payment-processing-integration">Backend Task 14: Chapa Payment Processing Integration </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Chapa payment gateway integration</li>
+<li>Ethiopian Birr (ETB) and USD support</li>
+<li>Mobile money integration (Telebirr, CBE Birr, etc.)</li>
+<li>Bank transfer processing</li>
+<li>Payment retry logic for failures</li>
+<li>Invoice generation and delivery</li>
+<li>Payment dispute handling</li>
+<li>Fraud detection and prevention</li>
+</ul>
+<h3 id="backend-task-15-billing--revenue-management-ethiopia-focus">Backend Task 15: Billing &amp; Revenue Management (Ethiopia Focus) </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Automated billing cycle management</li>
+<li>Revenue recognition and reporting in ETB</li>
+<li>Ethiopian tax calculation and compliance</li>
+<li>Payment reconciliation with local banks</li>
+<li>Dunning management for failed payments</li>
+<li>Revenue analytics with currency conversion</li>
+<li>Financial reporting for Ethiopian market</li>
+</ul>
+<hr>
+<h2 id="-notification--communication">🔔 NOTIFICATION &amp; COMMUNICATION </h2>
+<h3 id="backend-task-16-notification-system">Backend Task 16: Notification System </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Multi-channel notification delivery</li>
+<li>Notification queue management</li>
+<li>Preference-based notification filtering</li>
+<li>Automated trigger system</li>
+<li>Notification analytics and tracking</li>
+<li>Template management system</li>
+<li>Delivery status monitoring</li>
+</ul>
+<h3 id="backend-task-17-communication-management">Backend Task 17: Communication Management </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Parent-child communication system</li>
+<li>Admin-user communication tools</li>
+<li>System announcement broadcasting</li>
+<li>Support ticket management</li>
+<li>Chat history and archival</li>
+<li>Communication analytics</li>
+<li>Moderation and safety features</li>
+</ul>
+<hr>
+<h2 id="-analytics--reporting">📊 ANALYTICS &amp; REPORTING </h2>
+<h3 id="backend-task-18-learning-analytics-engine">Backend Task 18: Learning Analytics Engine </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>User engagement tracking and analysis</li>
+<li>Learning progress calculation algorithms</li>
+<li>Performance trend identification</li>
+<li>Predictive analytics for learning outcomes</li>
+<li>Personalized recommendation generation</li>
+<li>Learning pattern recognition</li>
+<li>Competency gap analysis</li>
+</ul>
+<h3 id="backend-task-19-reporting--data-export">Backend Task 19: Reporting &amp; Data Export </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Automated report generation system</li>
+<li>Customizable report templates</li>
+<li>Scheduled report delivery</li>
+<li>Multi-format export capabilities</li>
+<li>Real-time data aggregation</li>
+<li>Historical data analysis</li>
+<li>Performance benchmarking</li>
+</ul>
+<hr>
+<h2 id="-security--infrastructure">🔒 SECURITY &amp; INFRASTRUCTURE </h2>
+<h3 id="backend-task-20-security--performance">Backend Task 20: Security &amp; Performance </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>API rate limiting and DDoS protection</li>
+<li>Input sanitization and validation</li>
+<li>Security monitoring and logging</li>
+<li>Performance optimization and caching</li>
+<li>Database optimization</li>
+<li>Error handling and logging</li>
+<li>Health monitoring system</li>
+</ul>
+<hr>
+<h1 id="️-frontend-tasks">🖥️ FRONTEND TASKS </h1>
+<h2 id="-authentication--user-interface">🔐 AUTHENTICATION &amp; USER INTERFACE </h2>
+<h3 id="frontend-task-1-authentication-interface">Frontend Task 1: Authentication Interface </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Modern login and registration forms</li>
+<li>Forgot password interface with email confirmation</li>
+<li>Email verification handling</li>
+<li>Role-based authentication flow</li>
+<li>Remember me functionality</li>
+<li>Multi-step registration wizard</li>
+<li>Ethiopian phone number support</li>
+</ul>
+<h3 id="frontend-task-2-user-profile-interface">Frontend Task 2: User Profile Interface </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Comprehensive profile editing interface</li>
+<li>Avatar upload with cropping</li>
+<li>Tabbed profile sections</li>
+<li>Auto-save functionality</li>
+<li>Profile completion progress</li>
+<li>Educational preference selection</li>
+<li>Privacy settings management</li>
+</ul>
+<h3 id="frontend-task-3-navigation--layout-system">Frontend Task 3: Navigation &amp; Layout System </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Role-based navigation menus</li>
+<li>Responsive sidebar and mobile navigation</li>
+<li>Breadcrumb navigation</li>
+<li>Quick access shortcuts</li>
+<li>Search functionality in navigation</li>
+<li>Theme switching capability</li>
+<li>User account dropdown</li>
+</ul>
+<hr>
+<h2 id="-student-learning-interface">🎓 STUDENT LEARNING INTERFACE </h2>
+<h3 id="frontend-task-4-student-dashboard">Frontend Task 4: Student Dashboard </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Personalized learning overview</li>
+<li>Progress visualization with interactive charts</li>
+<li>Achievement and badge display system</li>
+<li>Study time analytics dashboard</li>
+<li>Recent activity feed</li>
+<li>Upcoming assessment calendar</li>
+<li>AI-powered learning recommendations</li>
+</ul>
+<h3 id="frontend-task-5-interactive-reading-interface">Frontend Task 5: Interactive Reading Interface </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Page-by-page content display</li>
+<li>Reading progress tracking</li>
+<li>Note-taking and highlighting system</li>
+<li>Study timer integration</li>
+<li>Accessibility controls (font size, contrast)</li>
+<li>Auto-quiz trigger every 5 pages</li>
+<li>Bookmark and resume functionality</li>
+</ul>
+<h3 id="frontend-task-6-quiz--assessment-interface">Frontend Task 6: Quiz &amp; Assessment Interface </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Dynamic quiz interface with multiple question types</li>
+<li>Timer-based assessment with warnings</li>
+<li>Real-time answer validation</li>
+<li>Progress indicators during quiz</li>
+<li>Detailed results and feedback display</li>
+<li>Performance analytics visualization</li>
+<li>Quiz review and retry functionality</li>
+</ul>
+<h3 id="frontend-task-7-study-timer--focus-system">Frontend Task 7: Study Timer &amp; Focus System </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Pomodoro timer with customizable intervals</li>
+<li>Focus mode with distraction blocking</li>
+<li>Study session analytics</li>
+<li>Break reminders and notifications</li>
+<li>Productivity metrics display</li>
+<li>Session goal setting and tracking</li>
+<li>Background music and ambient sounds</li>
+</ul>
+<hr>
+<h2 id="-parent-portal-interface">👨‍👩‍👧‍👦 PARENT PORTAL INTERFACE </h2>
+<h3 id="frontend-task-8-parent-dashboard">Frontend Task 8: Parent Dashboard </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Multi-child progress overview</li>
+<li>Family-wide analytics display</li>
+<li>Recent activity monitoring across children</li>
+<li>Achievement notification center</li>
+<li>Quick access to child accounts</li>
+<li>Study time summaries</li>
+<li>Assessment calendar for all children</li>
+</ul>
+<h3 id="frontend-task-9-child-management-interface">Frontend Task 9: Child Management Interface </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Child registration wizard</li>
+<li>Individual child profile management</li>
+<li>Educational preference setting</li>
+<li>Account security configuration</li>
+<li>Bulk operations for multiple children</li>
+<li>Child account overview cards</li>
+<li>Quick actions for common tasks</li>
+</ul>
+<h3 id="frontend-task-10-progress-monitoring--reports">Frontend Task 10: Progress Monitoring &amp; Reports </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Detailed child progress visualization</li>
+<li>Subject-wise performance charts</li>
+<li>Learning velocity tracking</li>
+<li>Strength and weakness identification</li>
+<li>Custom report generation interface</li>
+<li>Progress comparison between children</li>
+<li>Exportable report functionality</li>
+</ul>
+<h3 id="frontend-task-11-parental-controls-interface">Frontend Task 11: Parental Controls Interface </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Screen time limit configuration</li>
+<li>Study schedule management</li>
+<li>Content filtering settings</li>
+<li>Subject access controls</li>
+<li>Notification preferences</li>
+<li>Communication settings</li>
+<li>Emergency override controls</li>
+</ul>
+<hr>
+<h2 id="️-admin-portal-interface">🛠️ ADMIN PORTAL INTERFACE </h2>
+<h3 id="frontend-task-12-admin-dashboard">Frontend Task 12: Admin Dashboard </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>System-wide metrics visualization</li>
+<li>User activity monitoring</li>
+<li>Content processing status tracking</li>
+<li>Revenue analytics dashboard (ETB/USD)</li>
+<li>System health indicators</li>
+<li>Real-time activity feeds</li>
+<li>Quick action controls</li>
+</ul>
+<h3 id="frontend-task-13-user-management-interface">Frontend Task 13: User Management Interface </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>User search and filtering system</li>
+<li>Role management interface</li>
+<li>Account status controls</li>
+<li>Subscription override capabilities</li>
+<li>Bulk user operations</li>
+<li>User activity audit trails</li>
+<li>Communication tools</li>
+</ul>
+<h3 id="frontend-task-14-content-management-interface">Frontend Task 14: Content Management Interface </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Content upload progress tracking</li>
+<li>AI processing status monitoring</li>
+<li>Content review and editing interface</li>
+<li>Question bank management</li>
+<li>Publication workflow controls</li>
+<li>Content analytics dashboard</li>
+<li>Batch content operations</li>
+</ul>
+<h3 id="frontend-task-15-system-configuration-interface">Frontend Task 15: System Configuration Interface </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Global settings management</li>
+<li>Subscription plan configuration</li>
+<li>Email template editor</li>
+<li>Chapa payment gateway settings</li>
+<li>AI service configuration</li>
+<li>Security settings panel</li>
+<li>Backup and maintenance controls</li>
+</ul>
+<hr>
+<h2 id="-payment--subscription-interface-chapa">💳 PAYMENT &amp; SUBSCRIPTION INTERFACE (CHAPA) </h2>
+<h3 id="frontend-task-16-chapa-payment-integration">Frontend Task 16: Chapa Payment Integration </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Chapa checkout interface</li>
+<li>Ethiopian Birr (ETB) currency support</li>
+<li>Mobile money payment options (Telebirr, CBE Birr)</li>
+<li>Bank transfer interface</li>
+<li>Payment method selection</li>
+<li>Payment confirmation handling</li>
+<li>Transaction status tracking</li>
+</ul>
+<h3 id="frontend-task-17-subscription-plans-interface">Frontend Task 17: Subscription Plans Interface </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Ethiopian market-focused subscription plans</li>
+<li>ETB pricing display</li>
+<li>Local payment method options</li>
+<li>Trial period management</li>
+<li>Plan comparison table</li>
+<li>Feature highlights</li>
+<li>Local bank integration options</li>
+</ul>
+<h3 id="frontend-task-18-billing-management-interface">Frontend Task 18: Billing Management Interface </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Ethiopian tax-compliant invoicing</li>
+<li>Payment history in ETB</li>
+<li>Local banking integration</li>
+<li>Receipt generation with Ethiopian format</li>
+<li>Payment failure handling</li>
+<li>Subscription renewal management</li>
+<li>Currency conversion display (ETB/USD)</li>
+</ul>
+<hr>
+<h2 id="-mobile--responsive-design">📱 MOBILE &amp; RESPONSIVE DESIGN </h2>
+<h3 id="frontend-task-19-mobile-responsive-components">Frontend Task 19: Mobile-Responsive Components </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Mobile-first responsive design system</li>
+<li>Touch-optimized interface components</li>
+<li>Swipe gestures for navigation</li>
+<li>Mobile-specific layouts</li>
+<li>Cross-device synchronization</li>
+<li>Mobile performance optimization</li>
+<li>Adaptive content display</li>
+</ul>
+<h3 id="frontend-task-20-progressive-web-app-pwa">Frontend Task 20: Progressive Web App (PWA) </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>App installation capability</li>
+<li>Offline reading functionality</li>
+<li>Background synchronization</li>
+<li>Push notification interface</li>
+<li>App-like navigation experience</li>
+<li>Automatic update notifications</li>
+<li>Performance optimization</li>
+</ul>
+<h3 id="frontend-task-21-accessibility-features">Frontend Task 21: Accessibility Features </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>WCAG 2.1 AA compliance</li>
+<li>Screen reader optimization</li>
+<li>Keyboard navigation support</li>
+<li>High contrast themes</li>
+<li>Font size controls</li>
+<li>Focus management</li>
+<li>Alternative interaction methods</li>
+</ul>
+<hr>
+<h2 id="-real-time--communication">🔔 REAL-TIME &amp; COMMUNICATION </h2>
+<h3 id="frontend-task-22-real-time-features">Frontend Task 22: Real-time Features </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Live progress updates</li>
+<li>Real-time notification delivery</li>
+<li>Chat and communication interfaces</li>
+<li>Live collaboration features</li>
+<li>Connection status management</li>
+<li>Offline/online synchronization</li>
+<li>Real-time analytics updates</li>
+</ul>
+<h3 id="frontend-task-23-search--discovery">Frontend Task 23: Search &amp; Discovery </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Global search interface</li>
+<li>Advanced filtering system</li>
+<li>Search result presentation</li>
+<li>Auto-complete suggestions</li>
+<li>Search history management</li>
+<li>Saved searches functionality</li>
+<li>Content discovery recommendations</li>
+</ul>
+<hr>
+<h2 id="-uiux--design-system">🎨 UI/UX &amp; DESIGN SYSTEM </h2>
+<h3 id="frontend-task-24-design-system-implementation">Frontend Task 24: Design System Implementation </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Consistent design language across platform</li>
+<li>Reusable component library</li>
+<li>Theme system with customization</li>
+<li>Animation and interaction patterns</li>
+<li>Responsive typography system</li>
+<li>Color palette and branding</li>
+<li>Icon system and illustrations</li>
+</ul>
+<h3 id="frontend-task-25-user-experience-optimization">Frontend Task 25: User Experience Optimization </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Intuitive navigation patterns</li>
+<li>Efficient workflow design</li>
+<li>Error prevention and recovery</li>
+<li>Loading states and skeleton screens</li>
+<li>Empty states with helpful guidance</li>
+<li>Micro-interactions and feedback</li>
+<li>Onboarding and tutorial system</li>
+</ul>
+<hr>
+<h2 id="-data-visualization--analytics">📊 DATA VISUALIZATION &amp; ANALYTICS </h2>
+<h3 id="frontend-task-26-analytics-dashboards">Frontend Task 26: Analytics Dashboards </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Interactive charts and graphs</li>
+<li>Real-time data visualization</li>
+<li>Customizable dashboard layouts</li>
+<li>Export functionality for charts</li>
+<li>Drill-down capabilities</li>
+<li>Performance metrics display</li>
+<li>Comparative analysis tools</li>
+</ul>
+<h3 id="frontend-task-27-progress-visualization">Frontend Task 27: Progress Visualization </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Progress tracking displays</li>
+<li>Learning path visualization</li>
+<li>Achievement timeline</li>
+<li>Skill development tracking</li>
+<li>Goal progress indicators</li>
+<li>Streak and habit tracking</li>
+<li>Milestone celebration</li>
+</ul>
+<hr>
+<h2 id="-testing--quality-assurance">🧪 TESTING &amp; QUALITY ASSURANCE </h2>
+<h3 id="frontend-task-28-testing-implementation">Frontend Task 28: Testing Implementation </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Component testing coverage</li>
+<li>User interaction testing</li>
+<li>Accessibility testing</li>
+<li>Performance testing</li>
+<li>Cross-browser testing</li>
+<li>Mobile device testing</li>
+<li>Integration testing</li>
+</ul>
+<h3 id="frontend-task-29-documentation--guides">Frontend Task 29: Documentation &amp; Guides </h3>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li>Component documentation with Storybook</li>
+<li>User guide integration</li>
+<li>Help system with contextual assistance</li>
+<li>Onboarding tutorials</li>
+<li>Feature announcements</li>
+<li>Troubleshooting guides</li>
+<li>Accessibility documentation</li>
+</ul>
+<hr>
+<h2 id="-task-summary">🚀 TASK SUMMARY </h2>
+<h3 id="-task-distribution">📊 Task Distribution: </h3>
+<p><strong>Backend Tasks: 20 tasks</strong></p>
+<ul>
+<li>🔐 Authentication &amp; User Management: 5 tasks</li>
+<li>📚 Content Management: 4 tasks</li>
+<li>🎓 Learning Management: 3 tasks</li>
+<li>💳 Subscription &amp; Payment: 3 tasks</li>
+<li>🔔 Notifications: 2 tasks</li>
+<li>📊 Analytics: 2 tasks</li>
+<li>🔒 Security &amp; Infrastructure: 1 task</li>
+</ul>
+<p><strong>Frontend Tasks: 29 tasks</strong></p>
+<ul>
+<li>🔐 Authentication Interface: 3 tasks</li>
+<li>🎓 Student Learning Interface: 4 tasks</li>
+<li>👨‍👩‍👧‍👦 Parent Portal Interface: 4 tasks</li>
+<li>🛠️ Admin Portal Interface: 4 tasks</li>
+<li>💳 Payment &amp; Subscription Interface (Chapa): 3 tasks</li>
+<li>📱 Mobile &amp; Responsive: 3 tasks</li>
+<li>🔔 Real-time &amp; Communication: 2 tasks</li>
+<li>🎨 UI/UX &amp; Design: 2 tasks</li>
+<li>📊 Data Visualization: 2 tasks</li>
+<li>🧪 Testing &amp; Documentation: 2 tasks</li>
+</ul>
+<h3 id="-ethiopian-market-features">🇪🇹 Ethiopian Market Features: </h3>
+<ul>
+<li>✅ <strong>Chapa Payment Gateway</strong> instead of Stripe</li>
+<li>✅ <strong>Ethiopian Birr (ETB)</strong> currency support</li>
+<li>✅ <strong>Mobile Money Integration</strong> (Telebirr, CBE Birr)</li>
+<li>✅ <strong>Local Banking</strong> integration</li>
+<li>✅ <strong>Ethiopian Tax Compliance</strong></li>
+<li>✅ <strong>Local Phone Number</strong> support</li>
+<li>✅ <strong>Currency Conversion</strong> (ETB/USD)</li>
+</ul>
+<h3 id="-development-workflow">🔄 Development Workflow: </h3>
+<ol>
+<li><strong>Backend Foundation</strong> - Build APIs and database structure</li>
+<li><strong>Frontend Integration</strong> - Connect UI to working APIs</li>
+<li><strong>Chapa Integration</strong> - Implement Ethiopian payment system</li>
+<li><strong>Mobile Optimization</strong> - Ensure mobile-friendly experience</li>
+<li><strong>Testing &amp; Launch</strong> - Comprehensive testing and deployment</li>
+</ol>
+<p><strong>Total: 49 tasks</strong> (20 Backend + 29 Frontend) for complete Sibling TrackWise platform with Ethiopian market focus! 🎯🇪🇹</p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
